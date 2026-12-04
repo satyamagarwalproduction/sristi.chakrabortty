@@ -439,5 +439,45 @@
   <span class="mbars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 </button>
 <script src="js/main.js"></script>
+<!-- Sound-on popup -->
+<style>
+#soundPop{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(20,8,8,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#soundPop.show{display:flex}
+#soundPop .sp-card{max-width:340px;width:100%;text-align:center;background:#fffaf0;color:#4a1a12;border:2px solid #d9a53a;border-radius:18px;padding:26px 22px 22px;box-shadow:0 20px 60px rgba(0,0,0,.45);font-family:'Lora',serif;animation:spIn .35s ease}
+#soundPop .sp-ico{font-size:40px;line-height:1;margin-bottom:8px}
+#soundPop h3{margin:0 0 10px;font-family:'Cinzel',serif;font-size:19px;color:#8f1414;letter-spacing:.03em}
+#soundPop p{margin:0 0 6px;font-size:15px;line-height:1.5}
+#soundPop p.sp-sub{font-size:14px;color:#6b3a2a}
+#soundPop button{margin-top:16px;border:0;cursor:pointer;padding:12px 30px;border-radius:999px;font-family:'Cinzel',serif;font-weight:600;font-size:14px;letter-spacing:.06em;color:#4a1a12;background:linear-gradient(135deg,#f3d27a,#d9a53a)}
+@keyframes spIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+</style>
+
+<div id="soundPop" role="dialog" aria-modal="true" aria-labelledby="spTitle">
+  <div class="sp-card">
+    <div class="sp-ico" aria-hidden="true">🔊</div>
+    <h3 id="spTitle">Best with sound on</h3>
+    <p>Please turn your sound on and browse the invitation for the full experience.</p>
+    <p class="sp-sub">সম্পূর্ণ অভিজ্ঞতার জন্য আপনার ফোনের সাউন্ড চালু রাখুন।</p>
+    <p class="sp-sub">पूरे अनुभव के लिए कृपया अपनी आवाज़ चालू रखें।</p>
+    <button type="button" id="spOk">OK</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var pop=document.getElementById('soundPop'); if(!pop) return;
+  var seen=false; try{ seen=sessionStorage.getItem('soundPopSeen')==='1'; }catch(e){}
+  if(seen) return;
+  pop.classList.add('show');
+  var btn=document.getElementById('spOk');
+  function close(){
+    pop.classList.remove('show');
+    try{ sessionStorage.setItem('soundPopSeen','1'); }catch(e){}
+  }
+  btn.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+  btn.focus();
+})();
+</script>
 </body>
 </html>
