@@ -345,16 +345,16 @@ setSide(side,true);
  v.addEventListener('pause',()=>{if(!v.seeking)back();});v.addEventListener('ended',back);
  /* share: the video file itself where the phone allows it, otherwise a WhatsApp message with the link */
  const sh=document.getElementById('vShare');
- const page=location.protocol.startsWith('http')?location.href.split('#')[0]+'#video':'';
- const text='Sristi weds Satyam · Monday, 22 February 2027 · Narayana Weds, Mugma. Please watch our wedding video invitation'+(page?': '+page:'.');
- sh.href='https://wa.me/?text='+encodeURIComponent(text);
- sh.addEventListener('click',async e=>{
-  if(!navigator.canShare||!location.protocol.startsWith('http'))return;  /* fall back to the wa.me link */
-  e.preventDefault();sh.setAttribute('aria-busy','true');
-  try{const r=await fetch('assets/video/wedding-invitation.mp4');const b=await r.blob();
-   const f=new File([b],'Sristi-weds-Satyam_Video-Invitation.mp4',{type:'video/mp4'});
-   if(navigator.canShare({files:[f]}))await navigator.share({files:[f],text});
-   else location.href=sh.href;}
-  catch(err){if(err&&err.name!=='AbortError')location.href=sh.href;}
-  finally{sh.removeAttribute('aria-busy');}});
+ if(sh){const page=location.protocol.startsWith('http')?location.href.split('#')[0]+'#video':'';
+  const text='Sristi weds Satyam · Monday, 22 February 2027 · Narayana Weds, Mugma. Please watch our wedding video invitation'+(page?': '+page:'.');
+  sh.href='https://wa.me/?text='+encodeURIComponent(text);
+  sh.addEventListener('click',async e=>{
+   if(!navigator.canShare||!location.protocol.startsWith('http'))return;  /* fall back to the wa.me link */
+   e.preventDefault();sh.setAttribute('aria-busy','true');
+   try{const r=await fetch('video/bride-wedding-invitation.mp4');const b=await r.blob();
+    const f=new File([b],'Sristi-weds-Satyam_Video-Invitation.mp4',{type:'video/mp4'});
+    if(navigator.canShare({files:[f]}))await navigator.share({files:[f],text});
+    else location.href=sh.href;}
+   catch(err){if(err&&err.name!=='AbortError')location.href=sh.href;}
+   finally{sh.removeAttribute('aria-busy');}});}
 })();

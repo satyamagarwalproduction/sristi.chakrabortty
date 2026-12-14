@@ -440,7 +440,7 @@ nav ul{min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolli
 :root.lang-nat h2,:root.lang-nat .day h3{display:none}
 :root.lang-nat .tag{font:600 clamp(26px,4vw,36px)/1.25 Cinzel,Georgia,serif;margin:0 0 10px;color:var(--red2)}
 :root.lang-nat .tag :is(.bn,.hi){font-family:inherit}
-:root.lang-nat :root[data-side=bride] .tag{font-family:'Noto Serif Bengali',serif}
+:root.lang-nat[data-side=bride] .tag{font-family:'Noto Serif Bengali',serif}
 :root.lang-nat .nt{display:block;font-size:1em;line-height:1.6;margin-top:0;opacity:1;color:inherit}
 :root.lang-nat .nt.bn{font-family:'Noto Serif Bengali',serif}
 :root.lang-nat .nt.hi{font-family:'Noto Serif Devanagari',serif}
